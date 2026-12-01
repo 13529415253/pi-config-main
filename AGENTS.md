@@ -13,7 +13,7 @@
 <!-- PLAN-MODE:BEGIN -->
 ---
 author: fang
-version: 23
+version: 24
 ---
 
 ## 项目级计划模式核心约束
@@ -61,6 +61,8 @@ version: 23
 15. 建计划初版或需求版本更新时，读取需求文档后先做需求矛盾分析，再编写计划：总结是否存在前后矛盾（同章节口径不一致、字段/状态/枚举冲突、设计稿与文字描述不符、历史附件与最新文档冲突）、逻辑不通（流程断链、状态缺转移、角色与操作不匹配、依赖缺失、前后置条件矛盾）与关键缺失（异常/空态/并发/权限未覆盖、关键判定缺口径）。有则先逐条列出：矛盾双方各自的原文位置（章节/锚点编号）、冲突内容、影响范围与建议澄清问题，作为第一轮讨论输入；经用户确认或登记为对应步骤待讨论点（T 编号）后才能继续建计划，不得带着未确认矛盾自行择一。无矛盾时明确说明“未发现需求矛盾”，不得跳过分析直接建计划。
 
 16. 组件复用防重复造轮子：当前项目存在项目级组件使用规范 skill 时（现已知：wm-ai → `~/.agents/skills/wm-ai-components/SKILL.md`；项目 AGENTS.md 或 index.md 登记了同类规范同样适用），建计划初版和实施任何涉及页面/组件的批次前，必须先完整读取该 skill，并按其「组件选型流程」与「重复组件裁决表」在计划中写明选型：优先复用、扩展既有全局组件（props/slots/events），命中裁决表按裁决执行，禁止新建功能重复的组件或绕开已裁决实现；确无匹配才允许新建组件，并在计划中写明现有组件不能覆盖的理由与归属层（跨 app → @wm/shared，core 业务 → apps/core/src/components）。新组件落地、组件职责/迁移状态变化的批次，必须同批次同步更新该 skill 清单，保持规范与代码一致。
+
+17. Arco Design Vue 使用规范：当前项目使用 `@arco-design/web-vue` 时（U课AI wm-ai 教师端、wm-ai-stu web学生端，U课评 wm-help-admin-web），建计划初版和实施涉及 Arco 组件的批次前，必须先完整读取 `~/.agents/skills/arco-vue-usage/SKILL.md`：直接使用 `a-xxx` 组件及其内置 props/事件/slots/校验，禁止在外层另写一套平行逻辑；表单一律直接用 `a-form` + `a-form-item` 自带 `rules` 校验，不单独封装校验体系。有具体要求的组件，先按该 skill 打开官方文档 API 章节（`https://arco.design/vue/component/<组件名>#API`）核实 props 与事件，再写入计划与代码，禁止凭记忆猜 API；项目封装组件（见第 16 条组件 skill）优先于 Arco 原生。
 
 核心提示词以受管控区块（`<!-- PLAN-MODE:BEGIN/END -->`）写入**全局** `AGENTS.md`（pi 为 `~/.pi/agent/AGENTS.md`，可用 `PI_CODING_AGENT_DIR` 覆盖），不再写入项目 `AGENTS.md`，避免提示词随业务仓库提交。写入命令为 `node ~/.agents/skills/plan-start/scripts/plan-mode.mjs install`；调整本文件后执行同一脚本的 `sync` 子命令，自检通过后再重新加载上下文（pi 用 `/reload`，其它环境重开会话或重新加载上下文）。历史项目内残留的区块用 `remove --project` 清理；移除全局区块用 `remove`。
 
